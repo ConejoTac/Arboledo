@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel Art Completo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+    body {
+      background: url('fondo.gif') center center/cover no-repeat fixed;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .arbol-grid {
+      display: grid;
+      grid-template-areas:
+        "flores hojas"
+        "ramas tronco"
+        "raices frutos"
+        "central central";
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto 320px; /* Ajusta la última fila para subir el árbol */
+      gap: 32px;
+      align-items: end;
+      justify-items: center;
+      z-index: 1;
+      padding: 54px;
+      border-radius: 24px;
+      width: 100vw;
+    }
+
+    .arbol-grid .cuadro { 
+      background: linear-gradient(135deg, #e8ffe8 80%, #b6e2b6 100%);
+      border: 4px solid #3a5c2a;
+      border-radius: 0px;
+      box-shadow: 0 0 0 4px #fff, 0 8px 0 0 #3a5c2a, 8px 8px 0 0 #222;
+      padding: 16px 14px 12px 14px;
+      width: 260px;
+      z-index: 2;
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: #234d1a;
+      letter-spacing: 1px;
+      animation: flotar 2.5s infinite ease-in-out;
+      transition: box-shadow 0.2s;
+    }
+
+    @keyframes flotar {
+      0%   { transform: translateY(0px);}
+      50%  { transform: translateY(-8px);}
+      100% { transform: translateY(0px);}
+    }
+
+    .arbol-grid .cuadro label strong {
+      color: #3a5c2a;
+      text-shadow: 2px 2px 0 #fff, 2px 2px 0 #b6e2b6;
+      font-size: 24px;
+      letter-spacing: 2px;
+    }
+
+    .arbol-grid .cuadro textarea {
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+      background: #f8fff8;
+      border: 2px solid #3a5c2a;
+      border-radius: 0px;
+      color: #234d1a;
+      resize: none;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 8px;
+      padding: 1px;
+      outline: none;
+      box-shadow: 2px 2px 0 #b6e2b6;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .arbol-grid .cuadro textarea:focus {
+      border-color: #234d1a;
+      background: #e8ffe8;
+    }
+
+    .arbol-grid .cuadro:hover {
+      box-shadow: 0 0 0 4px #fff, 0 12px 0 0 #3a5c2a, 12px 12px 0 0 #222;
+    }
+
+    .arbol-grid .central { 
+      grid-area: central; 
+      z-index: 3;
+      align-self: end;
+      justify-self: center;
+      margin-top: -40px; /* Ajusta este valor para subir el árbol */
+    }
+    .arbol-grid .flores { grid-area: flores; }
+    .arbol-grid .frutos { grid-area: frutos; }
+    .arbol-grid .ramas { grid-area: ramas; }
+    .arbol-grid .raices { grid-area: raices; }
+    .arbol-grid .tronco { grid-area: tronco; }
+    .arbol-grid .hojas { grid-area: hojas; }
+
+    .arbol-container img {
+      width: 780px;
+      height: auto;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <div class="arbol-grid">
+    <div class="cuadro flores">
+      <label>
+        <strong>Flores:</strong><br>
+        <textarea rows="3" cols="25" placeholder="¿Qué cosas bonitas tengo para dar?"></textarea>
+      </label>
+    </div>
+    <div class="cuadro hojas">
+      <label>
+        <strong>Hojas:</strong><br>
+        <textarea rows="3" cols="25" placeholder="¿Quiénes son las personas importantes en mi vida?"></textarea>
+      </label>
+    </div>
+    <div class="cuadro ramas">
+      <label>
+        <strong>Ramas:</strong><br>
+        <textarea rows="3" cols="25" placeholder="¿Cuáles son mis metas/sueños en la vida?"></textarea>
+      </label>
+    </div>
+    <div class="cuadro tronco">
+      <label>
+        <strong>Tronco:</strong><br>
+        <textarea rows="3" cols="25" placeholder="¿Qué me sostiene en la vida?"></textarea>
+      </label>
+    </div>
+    <div class="cuadro raices">
+      <label>
+        <strong>Raíces:</strong><br>
+        <textarea rows="3" cols="25" placeholder="¿Cuál es mi origen, de dónde vengo?"></textarea>
+      </label>
+    </div>
+    <div class="cuadro frutos">
+      <label>
+        <strong>Frutos:</strong><br>
+        <textarea rows="3" cols="25" placeholder="¿Cuáles han sido mis logros?"></textarea>
+      </label>
+    </div>
+    <div class="arbol-container central">
+      <img src="arbol.png" alt="Árbol Pixel Art">
+    </div>
+  </div>
+</body>
+</html>

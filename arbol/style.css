@@ -1,0 +1,93 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.tree {
+    position: relative;
+    width: 200px; /* Ancho total del árbol */
+    height: 250px; /* Altura total del árbol */
+    transform: scale(2); /* Escala para que los píxeles sean más visibles */
+    image-rendering: pixelated; /* Asegura que los bordes sean nítidos */
+}
+
+/* Base para cada "píxel" */
+.pixel {
+    position: absolute;
+    background-color: currentColor; /* Usa el color definido por el padre o por la clase */
+    width: 10px; /* Tamaño de un "píxel" */
+    height: 10px;
+}
+
+/* Tronco */
+.trunk-bottom {
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    background-color: #8B4513; /* Marrón oscuro */
+    bottom: 0;
+    left: 70px;
+    box-shadow: 10px 0 #A0522D, -10px 0 #A0522D, 20px 0 #8B4513, -20px 0 #8B4513,
+                0 10px #A0522D; /* Para simular píxeles */
+}
+
+.trunk-middle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: #A0522D; /* Marrón medio */
+    bottom: 20px;
+    left: 80px;
+    box-shadow: 10px 0 #8B4513, -10px 0 #8B4513, 0 10px #8B4513, 0 -10px #8B4513;
+}
+
+.trunk-top {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background-color: #8B4513; /* Marrón oscuro */
+    bottom: 60px;
+    left: 90px;
+    box-shadow: 10px 0 #A0522D, -10px 0 #A0522D;
+}
+
+
+/* Hojas */
+.leaves-bottom {
+    position: absolute;
+    width: 120px;
+    height: 30px;
+    background-color: #6B8E23; /* Verde oliva */
+    bottom: 80px;
+    left: 40px;
+    box-shadow: 10px 0 #556B2F, -10px 0 #556B2F, 20px 0 #6B8E23, -20px 0 #6B8E23,
+                30px 0 #6B8E23, -30px 0 #6B8E23,
+                0 10px #556B2F;
+}
+
+.leaves-middle {
+    position: absolute;
+    width: 100px;
+    height: 50px;
+    background-color: #8BC34A; /* Verde más claro */
+    bottom: 110px;
+    left: 50px;
+    box-shadow: 10px 0 #6B8E23, -10px 0 #6B8E23, 20px 0 #8BC34A, -20px 0 #8BC34A,
+                0 10px #6B8E23, 0 20px #8BC34A, 0 -10px #8BC34A;
+}
+
+.leaves-top {
+    position: absolute;
+    width: 80px;
+    height: 70px;
+    background-color: #9CCC65; /* Verde aún más claro */
+    bottom: 160px;
+    left: 60px;
+    box-shadow: 10px 0 #8BC34A, -10px 0 #8BC34A, 20px 0 #9CCC65, -20px 0 #9CCC65,
+                0 10px #8BC34A, 0 20px #9CCC65, 0 30px #9CCC65, 0 -10px #9CCC65;
+}
